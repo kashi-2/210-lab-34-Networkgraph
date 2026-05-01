@@ -13,18 +13,22 @@ void dfs_helper(const vector<list<pair<int,int>>>& graph, int v, vector<bool>& v
 void bfs(const vector<list<pair<int,int>>>& graph, int start);
 
 int main() {
-    const int N = 7;
-    vector<list<pair<int,int>>> graph(N);
+   const int N = 9;
+vector<list<pair<int,int>>> graph(N);
 
-    add_edge(graph, 0, 1, 12);
-    add_edge(graph, 0, 2, 8);
-    add_edge(graph, 0, 3, 21);
-    add_edge(graph, 2, 3, 6);
-    add_edge(graph, 2, 6, 2);
-    add_edge(graph, 2, 4, 4);
-    add_edge(graph, 2, 5, 5);
-    add_edge(graph, 4, 5, 9);
-    add_edge(graph, 5, 6, 6);
+add_edge(graph, 0, 1, 8);
+add_edge(graph, 0, 2, 21);
+add_edge(graph, 1, 2, 6);
+add_edge(graph, 1, 3, 5);
+add_edge(graph, 1, 4, 4);
+add_edge(graph, 2, 7, 11);
+add_edge(graph, 2, 8, 8);
+add_edge(graph, 3, 4, 9);
+add_edge(graph, 5, 6, 10);
+add_edge(graph, 5, 7, 15);
+add_edge(graph, 5, 8, 5);
+add_edge(graph, 6, 7, 3);
+add_edge(graph, 6, 8, 7);
 
     cout << "Graph's adjacency list:\n";
     print_graph(graph);
