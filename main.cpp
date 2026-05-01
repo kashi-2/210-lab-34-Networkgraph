@@ -27,24 +27,24 @@ void prim(const vector<list<pair<int,int>>>& graph);
 void menu(vector<list<pair<int,int>>>& graph);
 
 int main() {
-   //Step 2
+    //Step 2
     const int N = 9;
-vector<list<pair<int,int>>> graph(N);
+    vector<list<pair<int,int>>> graph(N);
 
-add_edge(graph, 0, 1, 8);
-add_edge(graph, 0, 2, 21);
-add_edge(graph, 1, 2, 6);
-add_edge(graph, 1, 3, 5);
-add_edge(graph, 1, 4, 4);
-add_edge(graph, 2, 7, 11);
-add_edge(graph, 2, 8, 8);
-add_edge(graph, 3, 4, 9);
-add_edge(graph, 5, 6, 10);
-add_edge(graph, 5, 7, 15);
-add_edge(graph, 5, 8, 5);
-add_edge(graph, 6, 7, 3);
-add_edge(graph, 6, 8, 7);
-//End Step 2
+    add_edge(graph, 0, 1, 8);
+    add_edge(graph, 0, 2, 21);
+    add_edge(graph, 1, 2, 6);
+    add_edge(graph, 1, 3, 5);
+    add_edge(graph, 1, 4, 4);
+    add_edge(graph, 2, 7, 11);
+    add_edge(graph, 2, 8, 8);
+    add_edge(graph, 3, 4, 9);
+    add_edge(graph, 5, 6, 10);
+    add_edge(graph, 5, 7, 15);
+    add_edge(graph, 5, 8, 5);
+    add_edge(graph, 6, 7, 3);
+    add_edge(graph, 6, 8, 7);
+    //End Step 2
 
     cout << "Graph's adjacency list:\n";
     print_graph(graph);
@@ -126,18 +126,71 @@ void bfs(const vector<list<pair<int,int>>>& graph, int start) {
         }
     }
 }
-//Step 3 functions
+
+// ======================= STEP 3 FUNCTIONS ===========================
 void dfs_network_trace(const vector<list<pair<int,int>>>& graph, int start) {
-    // Placeholder so code compiles
-    cout << "(Step 3 DFS narrative goes here)\n";
-}
+    vector<bool> visited(graph.size(), false);
 
+    cout << "Purpose: Tracing possible packet propagation paths through the network\n";
+    cout << "=====================================================================\n";
+
+    vector<int> stack;
+    stack.push_back(start);
+
+    while (!stack.empty()) {
+        int v = stack.back();
+        stack.pop_back();
+
+        if (!visited[v]) {
+            visited[v] = true;
+
+            cout << "Inspecting Router " << v << "...\n";
+
+            for (auto edge : graph[v]) {
+                int neighbor = edge.first;
+                int latency = edge.second;
+
+                if (!visited[neighbor]) {
+                    cout << "  → Possible route to Router " << neighbor
+                         << " (Latency: " << latency << " ms)\n";
+                    stack.push_back(neighbor);
+                }
+            }
+        }
+    }
+}
+//Step 3 narative BFS function
 void bfs_layer_routing(const vector<list<pair<int,int>>>& graph, int start) {
-    // Placeholder so code compiles
-    cout << "(Step 3 BFS narrative goes here)\n";
+    vector<bool> visited(graph.size(), false);
+    queue<int> q;
+
+    cout << "Purpose: Analyzing hop-by-hop routing layers from the source router\n";
+    cout << "====================================================================\n";
+
+    visited[start] = true;
+    q.push(start);
+
+    while (!q.empty()) {
+        int v = q.front();
+        q.pop();
+
+        cout << "Checking Router " << v << "...\n";
+
+        for (auto edge : graph[v]) {
+            int neighbor = edge.first;
+            int latency = edge.second;
+
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                cout << "  → Next reachable router: Router " << neighbor
+                     << " (Latency: " << latency << " ms)\n";
+                q.push(neighbor);
+            }
+        }
+    }
 }
 
-//Step 4: dijkstra
+// ======================= STEP 4: Dijkstra ===========================
 void dijkstra(const vector<list<pair<int,int>>>& graph, int start) {
     int n = graph.size();
     vector<int> dist(n, INT_MAX);
@@ -172,7 +225,7 @@ void dijkstra(const vector<list<pair<int,int>>>& graph, int start) {
     }
 }
 
-//Step 5 --- Min Spanning Tree (Prim's)
+// ======================= STEP 5: Prim's MST =========================
 void prim(const vector<list<pair<int,int>>>& graph) {
     int n = graph.size();
     vector<int> key(n, INT_MAX);
@@ -211,7 +264,7 @@ void prim(const vector<list<pair<int,int>>>& graph) {
     }
 }
 
-//Step 6 -Menu System
+// ======================= STEP 6: Menu ===============================
 void menu(vector<list<pair<int,int>>>& graph) {
     int choice;
 
