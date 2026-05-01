@@ -3,6 +3,7 @@
 #include <vector>
 #include <list>
 #include <queue>
+#include <limits>
 using namespace std;
 
 // Function prototypes
@@ -11,6 +12,7 @@ void print_graph(const vector<list<pair<int,int>>>& graph);
 void dfs(const vector<list<pair<int,int>>>& graph, int start);
 void dfs_helper(const vector<list<pair<int,int>>>& graph, int v, vector<bool>& visited);
 void bfs(const vector<list<pair<int,int>>>& graph, int start);
+void dijkstra(const vector<list<pair<int,int>>>& graph, int start);
 
 // Step 3
 void dfs_network_trace(const vector<list<pair<int,int>>>& graph, int start);
@@ -48,6 +50,10 @@ add_edge(graph, 6, 8, 7);
 
     cout << "\n\nBFS Layer Routing (Shortest hops first):\n";
     bfs_layer_routing(graph, 0);   // <-- Step 3 BFS wrapper call
+    
+    cout << "\n\nShortest Paths (Dijkstra):\n"; // <-- Step 4 
+    dijkstra(graph, 0);
+
     return 0;
 }
 
@@ -105,6 +111,39 @@ void bfs(const vector<list<pair<int,int>>>& graph, int start) {
                 q.push(edge.first);
             }
         }
+    }
+}
+void dijkstra(const vector<list<pair<int,int>>>& graph, int start) {
+    int n = graph.size();
+    vector<int> dist(n, INT_MAX);
+    dist[start] = 0;
+
+    vector<bool> visited(n, false);
+
+    for (int i = 0; i < n; i++) {
+        int u = -1;
+
+        for (int j = 0; j < n; j++) {
+            if (!visited[j] && (u == -1 || dist[j] < dist[u])) {
+                u = j;
+            }
+        }
+
+        visited[u] = true;
+
+        for (auto edge : graph[u]) {
+            int v = edge.first;
+            int w = edge.second;
+
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+
+    cout << "Shortest path from node " << start << ":\n";
+    for (int i = 0; i < n; i++) {
+        cout << start << " -> " << i << " : " << dist[i] << endl;
     }
 }
 //Step 3 functions
