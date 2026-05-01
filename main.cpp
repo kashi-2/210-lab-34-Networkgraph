@@ -12,6 +12,10 @@ void dfs(const vector<list<pair<int,int>>>& graph, int start);
 void dfs_helper(const vector<list<pair<int,int>>>& graph, int v, vector<bool>& visited);
 void bfs(const vector<list<pair<int,int>>>& graph, int start);
 
+// Step 3
+void dfs_network_trace(const vector<list<pair<int,int>>>& graph, int start);
+void bfs_layer_routing(const vector<list<pair<int,int>>>& graph, int start);
+
 int main() {
    const int N = 9;
 vector<list<pair<int,int>>> graph(N);
@@ -39,6 +43,11 @@ add_edge(graph, 6, 8, 7);
     cout << "\nBFS starting from vertex 0:\n";
     bfs(graph, 0);
 
+    cout << "\n\nDFS Network Trace (Packet Routing Simulation):\n";
+    dfs_network_trace(graph, 0);   // <-- Step 3 DFS wrapper call
+
+    cout << "\n\nBFS Layer Routing (Shortest hops first):\n";
+    bfs_layer_routing(graph, 0);   // <-- Step 3 BFS wrapper call
     return 0;
 }
 
@@ -49,12 +58,14 @@ void add_edge(vector<list<pair<int,int>>>& graph, int u, int v, int w) {
 }
 
 void print_graph(const vector<list<pair<int,int>>>& graph) {
+    cout << "Computer Network Topology:\n";
+    cout << "==========================\n";
     for (int i = 0; i < graph.size(); i++) {
-        cout << i << " --> ";
+        cout << "Router " << i << " connects to:\n";
         for (auto edge : graph[i]) {
-            cout << "(" << edge.first << ", " << edge.second << ") ";
+            cout << "  -> Router " << edge.first
+                 << " (Latency: " << edge.second << " ms)\n";
         }
-        cout << endl;
     }
 }
 
@@ -95,4 +106,14 @@ void bfs(const vector<list<pair<int,int>>>& graph, int start) {
             }
         }
     }
+}
+//Step 3 functions
+void dfs_network_trace(const vector<list<pair<int,int>>>& graph, int start) {
+    // Placeholder so code compiles
+    cout << "(Step 3 DFS narrative goes here)\n";
+}
+
+void bfs_layer_routing(const vector<list<pair<int,int>>>& graph, int start) {
+    // Placeholder so code compiles
+    cout << "(Step 3 BFS narrative goes here)\n";
 }
