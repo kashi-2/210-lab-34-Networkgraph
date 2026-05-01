@@ -27,7 +27,8 @@ void prim(const vector<list<pair<int,int>>>& graph);
 void menu(vector<list<pair<int,int>>>& graph);
 
 int main() {
-   const int N = 9;
+   //Step 2
+    const int N = 9;
 vector<list<pair<int,int>>> graph(N);
 
 add_edge(graph, 0, 1, 8);
@@ -43,6 +44,7 @@ add_edge(graph, 5, 7, 15);
 add_edge(graph, 5, 8, 5);
 add_edge(graph, 6, 7, 3);
 add_edge(graph, 6, 8, 7);
+//End Step 2
 
     cout << "Graph's adjacency list:\n";
     print_graph(graph);
