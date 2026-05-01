@@ -12,11 +12,16 @@ void print_graph(const vector<list<pair<int,int>>>& graph);
 void dfs(const vector<list<pair<int,int>>>& graph, int start);
 void dfs_helper(const vector<list<pair<int,int>>>& graph, int v, vector<bool>& visited);
 void bfs(const vector<list<pair<int,int>>>& graph, int start);
-void dijkstra(const vector<list<pair<int,int>>>& graph, int start);
 
 // Step 3
 void dfs_network_trace(const vector<list<pair<int,int>>>& graph, int start);
 void bfs_layer_routing(const vector<list<pair<int,int>>>& graph, int start);
+
+//Step 4
+void dijkstra(const vector<list<pair<int,int>>>& graph, int start);
+
+// ===== Step 5 prototype (Prim's MST) =====
+void prim(const vector<list<pair<int,int>>>& graph);
 
 int main() {
    const int N = 9;
@@ -113,6 +118,18 @@ void bfs(const vector<list<pair<int,int>>>& graph, int start) {
         }
     }
 }
+//Step 3 functions
+void dfs_network_trace(const vector<list<pair<int,int>>>& graph, int start) {
+    // Placeholder so code compiles
+    cout << "(Step 3 DFS narrative goes here)\n";
+}
+
+void bfs_layer_routing(const vector<list<pair<int,int>>>& graph, int start) {
+    // Placeholder so code compiles
+    cout << "(Step 3 BFS narrative goes here)\n";
+}
+
+//Step 4: dijkstra
 void dijkstra(const vector<list<pair<int,int>>>& graph, int start) {
     int n = graph.size();
     vector<int> dist(n, INT_MAX);
@@ -146,13 +163,42 @@ void dijkstra(const vector<list<pair<int,int>>>& graph, int start) {
         cout << start << " -> " << i << " : " << dist[i] << endl;
     }
 }
-//Step 3 functions
-void dfs_network_trace(const vector<list<pair<int,int>>>& graph, int start) {
-    // Placeholder so code compiles
-    cout << "(Step 3 DFS narrative goes here)\n";
-}
 
-void bfs_layer_routing(const vector<list<pair<int,int>>>& graph, int start) {
-    // Placeholder so code compiles
-    cout << "(Step 3 BFS narrative goes here)\n";
+//Step 5 --- Min Spanning Tree (Prim's)
+void prim(const vector<list<pair<int,int>>>& graph) {
+    int n = graph.size();
+    vector<int> key(n, INT_MAX);
+    vector<bool> inMST(n, false);
+    vector<int> parent(n, -1);
+
+    key[0] = 0;
+
+    for (int i = 0; i < n - 1; i++) {
+        int u = -1;
+
+        for (int j = 0; j < n; j++) {
+            if (!inMST[j] && (u == -1 || key[j] < key[u])) {
+                u = j;
+            }
+        }
+
+        inMST[u] = true;
+
+        for (auto edge : graph[u]) {
+            int v = edge.first;
+            int w = edge.second;
+
+            if (!inMST[v] && w < key[v]) {
+                key[v] = w;
+                parent[v] = u;
+            }
+        }
+    }
+
+    cout << "Minimum Spanning Tree edges:\n";
+    for (int i = 1; i < n; i++) {
+        cout << "Edge from " << parent[i]
+             << " to " << i
+             << " with weight: " << key[i] << endl;
+    }
 }
