@@ -23,6 +23,9 @@ void dijkstra(const vector<list<pair<int,int>>>& graph, int start);
 // ===== Step 5 prototype (Prim's MST) =====
 void prim(const vector<list<pair<int,int>>>& graph);
 
+//Step 6 Menu System
+void menu(vector<list<pair<int,int>>>& graph);
+
 int main() {
    const int N = 9;
 vector<list<pair<int,int>>> graph(N);
@@ -58,6 +61,9 @@ add_edge(graph, 6, 8, 7);
     
     cout << "\n\nShortest Paths (Dijkstra):\n"; // <-- Step 4 
     dijkstra(graph, 0);
+
+    //Step 6 (replaces ALL previous step 1-5 calls with this:)
+    menu(graph);
 
     return 0;
 }
@@ -201,4 +207,42 @@ void prim(const vector<list<pair<int,int>>>& graph) {
              << " to " << i
              << " with weight: " << key[i] << endl;
     }
+}
+
+//Step 6 -Menu System
+void menu(vector<list<pair<int,int>>>& graph) {
+    int choice;
+
+    do {
+        cout << "\nNetwork Menu:\n";
+        cout << "[1] Display network\n";
+        cout << "[2] BFS traversal\n";
+        cout << "[3] DFS traversal\n";
+        cout << "[4] Shortest paths\n";
+        cout << "[5] Minimum Spanning Tree\n";
+        cout << "[0] Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                print_graph(graph);
+                break;
+            case 2:
+                bfs(graph, 0);
+                cout << endl;
+                break;
+            case 3:
+                dfs(graph, 0);
+                cout << endl;
+                break;
+            case 4:
+                dijkstra(graph, 0);
+                break;
+            case 5:
+                prim(graph);
+                break;
+        }
+
+    } while (choice != 0);
 }
