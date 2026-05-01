@@ -1,4 +1,5 @@
-// Graph.cpp
+// Akashdeep Singh || Lab 34 || Comsc-210
+// This program models a computer network as a graph and applies DFS, BFS, Dijkstra's algorithm, and prim's MST to simulate routing, analyze connectivity, and compute optimal network paths
 #include <iostream>
 #include <vector>
 #include <list>
